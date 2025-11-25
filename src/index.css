@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* --- PALET WARNA BIRU --- */
+  --primary: #2563EB;        /* Royal Blue */
+  --primary-dark: #1E40AF;   /* Dark Blue */
+  --primary-light: #3B82F6;  /* Lighter Blue for gradients */
+  
+  --secondary: #64748B;      /* Slate Gray */
+  --bg-app: #F0F9FF;         /* Very light blue background */
+  --bg-card: #FFFFFF;
+  --text-main: #0F172A;      /* Darker text for better contrast */
+  --danger: #EF4444;
+  --success: #10B981;
+  --radius: 12px;
+  --shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.1), 0 4px 6px -2px rgba(37, 99, 235, 0.05); /* Shadow kebiruan */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- UTILS --- */
+.container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+.btn {
+  padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s;
+  font-size: 0.95rem;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+.btn-danger { background: var(--danger); color: white; }
+
+/* --- LOGIN PAGE (Updated Gradient) --- */
+.login-wrapper {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  /* Gradient Biru Segar */
+  background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+}
+
+.login-card {
+  background: white; padding: 3rem; border-radius: 20px; 
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  width: 100%; max-width: 400px; text-align: center;
+}
+.role-select {
+  width: 100%; padding: 12px; margin: 20px 0; border: 2px solid #E2E8F0; border-radius: 8px; font-size: 1rem;
+}
+
+/* --- ERROR PAGES --- */
+.error-page {
+  height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.error-code {
+  font-size: 8rem; font-weight: 900; 
+  background: -webkit-linear-gradient(#2563EB, #60A5FA);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin: 0; line-height: 1; animation: float 3s ease-in-out infinite;
+}
+.error-title { font-size: 2rem; margin: 1rem 0; color: var(--text-main); }
+.error-desc { color: var(--secondary); max-width: 500px; margin-bottom: 2rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* --- LAYOUT --- */
+header {
+  background: white; border-bottom: 1px solid #E2E8F0; padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.nav-user span { margin-right: 15px; font-weight: 600; color: var(--primary); }
+
+/* --- FORM & CARDS --- */
+.form-container, .event-card, .detail-card {
+  background: white; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 2rem;
+  border: 1px solid #E2E8F0;
+}
+.event-card { display: flex; transition: transform 0.2s; overflow: hidden; }
+.event-card:hover { transform: translateY(-5px); border-color: var(--primary-light); }
+.event-date-box {
+  background: #EFF6FF; /* Light Blue background */
+  color: var(--primary); padding: 1.5rem; border-radius: 8px; min-width: 100px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700;
+}
+.event-info { padding: 0 1.5rem; flex: 1; }
+.event-meta { color: var(--secondary); font-size: 0.9rem; margin: 0.5rem 0; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  margin-top: 5px;
+  font-family: inherit;
+  transition: all 0.2s;
+  
+  /* TAMBAHKAN BARIS INI AGAR SEMUA INPUT RAPI */
+  box-sizing: border-box; 
+}
+input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+/* Wrapper agar input dan icon menyatu */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Input Password khusus */
+.password-input {
+  width: 100%;
+  padding-right: 45px !important;
+  
+  box-sizing: border-box !important; 
+}
+
+/* Tombol Mata (Icon) */
+.toggle-password-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%); /* Trik agar pas di tengah vertikal */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94A3B8; /* Warna abu-abu soft */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.toggle-password-btn:hover {
+  color: var(--primary); /* Berubah biru saat di-hover */
+}
+
+/* Ukuran Icon SVG */
+.icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- CSS BARU UNTUK GAMBAR & NAVBAR --- */
+
+/* 1. Header & Navbar Link */
+header {
+  height: 70px; /* Tinggi fix agar rapi */
+}
+
+.nav-link-btn {
+  text-decoration: none;
+  background-color: #EFF6FF;
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  border: 1px solid #BFDBFE;
+}
+
+.nav-link-btn:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* 2. Layout Kartu Event dengan Gambar */
+.event-card {
+  display: flex;
+  flex-direction: row; /* Default: Horizontal */
+  align-items: stretch;
+  overflow: hidden;
+  height: 200px; /* Tinggi tetap agar seragam */
+}
+
+/* Wrapper Gambar */
+.event-image-wrapper {
+  width: 280px; /* Lebar gambar */
+  min-width: 280px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Agar gambar tidak gepeng */
+  transition: transform 0.3s;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.05); /* Efek zoom dikit saat hover */
+}
+
+/* Penyesuaian Kotak Tanggal agar pas */
+.event-date-box {
+  min-width: 90px;
+  width: 90px;
+  padding: 10px;
+  border-radius: 0; /* Hilangkan radius karena di tengah */
+  justify-content: center;
+}
+.date-day-number { font-size: 2rem; }
+
+/* Responsive Mobile (Tumpuk ke bawah) */
+@media (max-width: 768px) {
+  .event-card {
+    flex-direction: column;
+    height: auto; /* Tinggi otomatis di HP */
+  }
+  
+  .event-image-wrapper {
+    width: 100%;
+    height: 180px;
+  }
+  
+  .event-date-box {
+    width: 100%;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+    min-height: auto;
+  }
+}
+
+/* --- CSS HALAMAN DETAIL EVENT --- */
+
+.detail-card {
+  padding: 0; /* Reset padding agar gambar bisa full width */
+  overflow: hidden; /* Agar sudut gambar tumpul ikut card */
+  border: 1px solid #E2E8F0;
+  max-width: 800px;
+  margin: 2rem auto; /* Tengah */
+}
+
+/* Gambar Besar (Hero Image) */
+.detail-hero-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-bottom: 4px solid var(--primary);
+}
+
+/* Container Konten (Teks) */
+.detail-content {
+  padding: 2.5rem;
+}
+
+/* Judul */
+.detail-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+/* Grid Info (Tanggal & Lokasi) */
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  background-color: #F8FAFC;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #F1F5F9;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #EFF6FF;
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-text h4 { margin: 0; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+.info-text p { margin: 2px 0 0 0; font-weight: 600; color: var(--text-main); font-size: 1rem; }
+
+/* Deskripsi */
+.detail-desc-box h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  border-left: 4px solid var(--primary);
+  padding-left: 10px;
+}
+
+.detail-desc-box p {
+  color: #475569;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* Tombol Kembali yang Cantik */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #CBD5E1;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.btn-back:hover {
+  background: #F1F5F9;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Tombol Daftar (CTA) */
+.btn-register-event {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-register-event:hover {
+  background-color: var(--primary-dark);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+  transform: translateY(-2px);
+}
